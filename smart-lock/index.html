@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2a21">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <title>Smart Lock: painel de controle da fechadura</title>
+  <meta name="description" content="Acompanhe o estado da fechadura inteligente em tempo real e abra ou tranque pelo navegador.">
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="wrap header-grid">
+      <div class="brand">
+        <h1>Smart Lock</h1>
+        <p>Fechadura inteligente com ESP32 e MQTT</p>
+      </div>
+      <nav aria-label="Seções do painel">
+        <ul>
+          <li><a href="#estado">Estado</a></li>
+          <li><a href="#grafico-sec">Histórico</a></li>
+          <li><a href="#controle">Controle</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+        </ul>
+      </nav>
+      <p class="status" role="status">
+        <span class="status-dot is-wait" id="status-dot" aria-hidden="true"></span>
+        <span id="status-texto">Conectando ao broker...</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="principal" class="wrap">
+    <section class="summary" aria-labelledby="titulo-resumo">
+      <h2 id="titulo-resumo">Aguardando a fechadura...</h2>
+      <p id="resumo-detalhe">O estado aparece aqui assim que o ESP32 publicar no broker.</p>
+    </section>
+
+    <section id="estado" aria-labelledby="titulo-estado">
+      <h2 id="titulo-estado" class="section-title">Estado da fechadura</h2>
+      <div class="cards">
+        <article class="card card--featured" id="card-estado">
+          <h3>Situação atual</h3>
+          <p class="reading"><data id="estado-valor" value="">--</data></p>
+          <p class="badge badge--warn" id="estado-badge">Sem dados</p>
+          <p class="note">A fechadura tranca sozinha 5 s depois de aberta.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="grafico-sec" class="chart-section" aria-labelledby="titulo-grafico">
+      <h2 id="titulo-grafico" class="section-title">Histórico do estado</h2>
+      <div class="panel-chart">
+        <div class="chart-box"><canvas id="grafico" role="img" aria-label="Gráfico em degraus com os momentos em que a fechadura abriu e trancou"></canvas></div>
+      </div>
+    </section>
+
+    <section id="controle" aria-labelledby="titulo-controle">
+      <h2 id="titulo-controle" class="section-title">Controle</h2>
+      <div class="panel">
+        <fieldset>
+          <legend>Comandos remotos</legend>
+          <div class="actions">
+            <button type="button" id="btn-abrir" class="btn btn--primary">Abrir fechadura</button>
+            <button type="button" id="btn-fechar" class="btn">Trancar fechadura</button>
+          </div>
+          <p class="hint">O botão fica bloqueado até o ESP32 confirmar o novo estado.</p>
+        </fieldset>
+      </div>
+    </section>
+
+    <aside id="eventos" class="alerts" aria-labelledby="titulo-eventos">
+      <h2 id="titulo-eventos" class="section-title">Registro de eventos</h2>
+      <ul id="lista-eventos"></ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>Atividade 09 · Smart Lock · MQTT com HiveMQ</p></div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

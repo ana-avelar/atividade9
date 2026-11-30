@@ -1,0 +1,9 @@
+ATIVIDADE 09 - MQTT com HiveMQ + Chart.js
+
+Escolha UM projeto (ou entregue os dois):
+  smart-lock/  -> smart-lock.ino (cole no Wokwi), index.html, app.js, style.css
+  industrial/  -> industrial.ino (cole no Wokwi), index.html, app.js, style.css
+
+1) Troque "lavinia" nos topicos por algo unico, no .ino E no app.js (mesmo prefixo).
+2) Rode a simulacao no Wokwi.
+3) Abra o index.html no navegador (broker: wss://broker.hivemq.com:8884/mqtt).

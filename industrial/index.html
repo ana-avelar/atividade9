@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2a21">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <title>Monitoramento Industrial: RPM e parada de emergência</title>
+  <meta name="description" content="Acompanhe o RPM do motor em tempo real e acione ou rearme a parada de emergência pelo navegador.">
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="wrap header-grid">
+      <div class="brand">
+        <h1>Monitoramento Industrial</h1>
+        <p>Telemetria de RPM e emergência com ESP32 e MQTT</p>
+      </div>
+      <nav aria-label="Seções do painel">
+        <ul>
+          <li><a href="#telemetria">Telemetria</a></li>
+          <li><a href="#grafico-sec">Histórico</a></li>
+          <li><a href="#controle">Emergência</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+        </ul>
+      </nav>
+      <p class="status" role="status">
+        <span class="status-dot is-wait" id="status-dot" aria-hidden="true"></span>
+        <span id="status-texto">Conectando ao broker...</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="principal" class="wrap">
+    <section class="summary" aria-labelledby="titulo-resumo">
+      <h2 id="titulo-resumo">Aguardando leituras...</h2>
+      <p id="resumo-detalhe">Os dados aparecem assim que o ESP32 publicar no broker.</p>
+    </section>
+
+    <section id="telemetria" class="telemetry" aria-labelledby="titulo-telemetria">
+      <h2 id="titulo-telemetria" class="section-title">Telemetria</h2>
+      <div class="cards">
+        <article class="card card--featured" id="card-rpm">
+          <h3>Rotação do motor</h3>
+          <p class="reading"><data id="rpm-valor" value="0">--</data><span class="unit">RPM</span></p>
+          <meter id="rpm-meter" min="0" max="3000" low="0" high="2400" optimum="1200" value="0">0 RPM</meter>
+          <p class="badge badge--warn" id="rpm-badge">Sem dados</p>
+          <p class="note">Limite de segurança: 2.400 RPM</p>
+        </article>
+
+        <article class="card" id="card-emergencia">
+          <h3>Parada de emergência</h3>
+          <p class="reading"><data id="emerg-valor" value="">--</data></p>
+          <p class="badge badge--warn" id="emerg-badge">Sem dados</p>
+          <p class="note">O relé corta a máquina quando a emergência está ativa.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="grafico-sec" class="chart-section" aria-labelledby="titulo-grafico">
+      <h2 id="titulo-grafico" class="section-title">RPM em tempo real</h2>
+      <div class="panel-chart">
+        <div class="chart-box"><canvas id="grafico" role="img" aria-label="Gráfico de linha com as últimas leituras de RPM e o limite de segurança"></canvas></div>
+      </div>
+    </section>
+
+    <section id="controle" aria-labelledby="titulo-controle">
+      <h2 id="titulo-controle" class="section-title">Controle de emergência</h2>
+      <div class="panel">
+        <fieldset>
+          <legend>Comandos remotos</legend>
+          <div class="actions">
+            <button type="button" id="btn-emergencia" class="btn btn--primary">Acionar emergência</button>
+            <button type="button" id="btn-rearmar" class="btn">Rearmar sistema</button>
+          </div>
+          <p class="hint">O rearme só é aceito com RPM abaixo de 2.400 e o botão físico solto. O resultado aparece no registro de eventos.</p>
+        </fieldset>
+      </div>
+    </section>
+
+    <aside id="eventos" class="alerts" aria-labelledby="titulo-eventos">
+      <h2 id="titulo-eventos" class="section-title">Registro de eventos</h2>
+      <ul id="lista-eventos"></ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>Atividade 09 · Monitoramento Industrial · MQTT com HiveMQ</p></div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
